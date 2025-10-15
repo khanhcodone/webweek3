@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Dealers — Final Layout</title>
+
+      <!-- Google Font -->
+      <link
+         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap"
+         rel="stylesheet"
+      />
+
+      <!-- Tailwind CDN -->
+      <script src="https://cdn.tailwindcss.com"></script>
+
+      <style>
+         :root {
+            --main-bg: #eaf3f3;
+            --panel-bg: #ffffff;
+            --muted: #9aa4a4;
+            --line: #ccc;
+         }
+         body {
+            background: var(--main-bg);
+            font-family: "Montserrat", sans-serif;
+            color: #333;
+         }
+         .container-900 {
+            max-width: 900px;
+            margin: auto;
+         }
+         .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+         }
+         .site-label {
+            background: #f3f3f3;
+            color: #777;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin-left: 10px;
+         }
+
+         /* Signup card styling to match airmail / soft-blue look */
+         .signup-card {
+            background: linear-gradient(#f6fbfc, #ffffff);
+            border-radius: 8px;
+            box-shadow: 0 6px 14px rgba(16, 24, 32, 0.06),
+               0 1px 0 rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: visible;
+            /* add a little extra top padding so the stripe doesn't overlap text */
+            padding-top: 22px;
+         }
+
+         /* airmail stripe across the top of the signup card */
+         .signup-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            right: 0;
+            height: 14px;
+            background: repeating-linear-gradient(
+               90deg,
+               #e74c3c 0 12px,
+               #2b87d6 12px 24px
+            );
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+         }
+
+         /* decorative circular stamp in the corner */
+         .signup-card::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(
+                  circle at 30% 30%,
+                  rgba(255, 255, 255, 0.75),
+                  rgba(255, 255, 255, 0.1) 40%
+               ),
+               rgba(0, 0, 0, 0.02);
+            border: 2px dashed rgba(0, 0, 0, 0.06);
+            transform: rotate(-8deg);
+            opacity: 0.95;
+            pointer-events: none;
+         }
+
+         /* form input / button styling inside signup card */
+         .signup-card input[type="email"] {
+            border: 1px solid #e1e7ea;
+            background: #fff;
+            padding: 10px 12px;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+         }
+         .signup-card button {
+            background: linear-gradient(#e1eef6, #bfcfda);
+            border: 1px solid #9fb1bf;
+            color: #2f3b45;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+         }
+
+         /* Smooth transitions and nicer hover states for buttons */
+         button,
+         .signup-card button,
+         .card button,
+         .deal-grid button,
+         .w-full.bg-green-400 {
+            transition: transform 160ms ease, box-shadow 160ms ease,
+               background-color 160ms ease, border-color 160ms ease;
+            will-change: transform, box-shadow;
+         }
+
+         /* Subscribe button hover: slightly darker and subtle lift */
+         .signup-card button:hover {
+            background: linear-gradient(#cfe8f6, #9fbfd0);
+            border-color: #7ea6b8;
+            color: #0f2933;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(16, 24, 32, 0.08),
+               inset 0 1px 0 rgba(255, 255, 255, 0.6);
+         }
+
+         /* Buy button hover: deeper green, stronger shadow */
+         .w-full.bg-green-400:hover {
+            background-color: #2fbf63; /* slightly darker */
+            background-image: linear-gradient(#34d46a, #2fbf63);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.18);
+            transform: translateY(-3px);
+         }
+
+         /* Small action buttons (Tweet/Like) hover */
+         .card .px-3.py-1:hover,
+         .card button.px-3.py-1:hover,
+         .deal-grid button:hover {
+            background: rgba(0, 0, 0, 0.03);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+         }
+
+         /* Keep the input and button on one line */
+         .signup-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+         }
+         .signup-form input[type="email"] {
+            flex: 1 1 auto;
+            min-width: 0; /* prevents overflow inside flex */
+         }
+         .signup-form button {
+            flex: 0 0 auto;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin: 0;
+         }
+         /* On very narrow viewports, stack again for usability */
+         @media (max-width: 420px) {
+            .signup-form {
+               flex-direction: column;
+               align-items: stretch;
+            }
+            .signup-form button {
+               width: 100%;
+               margin-top: 8px;
+            }
+         }
+
+         /* NAV */
+         .nav {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            color: #4b5563;
+            margin-top: 8px;
+         }
+         .nav li {
+            list-style: none;
+            padding: 6px 12px;
+            position: relative;
+         }
+         .nav li:not(.nav-email):not(:last-child)::after {
+            content: "";
+            display: inline-block;
+            width: 1px;
+            height: 18px;
+            margin-left: 12px;
+            border-right: 1px dashed rgba(0, 0, 0, 0.25);
+         }
+         .icon-envelope {
+            width: 20px;
+            height: 20px;
+            fill: #6b7280;
+         }
+
+         /* Make header/nav links bolder on hover/tap to stand out */
+         .nav a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 140ms ease, font-weight 140ms ease,
+               transform 140ms ease;
+            font-weight: 500; /* medium baseline to reduce layout shift when bolding */
+            display: inline-block;
+            line-height: 1;
+         }
+         .nav a:hover,
+         .nav a:focus,
+         .nav a:active,
+         .nav a:focus-visible {
+            color: #0f1724;
+            font-weight: 700;
+            transform: translateY(-1px);
+         }
+
+         /* Main section */
+         .card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+         }
+         .logo-bar {
+            opacity: 0.6;
+            border-top: 1px dashed var(--line);
+            border-bottom: 1px dashed var(--line);
+            padding: 12px 0;
+         }
+
+         /* GRID 3x2 unified section */
+         .deal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px dashed var(--line);
+            border-bottom: 1px dashed var(--line);
+            border-left: 1px dashed var(--line);
+            border-right: 1px dashed var(--line);
+         }
+         .deal-grid > div {
+            padding: 20px;
+            position: relative;
+         }
+         .deal-grid > div:not(:last-child) {
+            border-right: 1px dashed var(--line);
+         }
+         /* Horizontal divider between top and bottom rows */
+         .deal-grid::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            border-top: 1px dashed var(--line);
+         }
+
+         /* Remove overlap of dashes at intersection */
+         .deal-grid > div:nth-child(1)::after,
+         .deal-grid > div:nth-child(2)::after,
+         .deal-grid > div:nth-child(3)::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--panel-bg);
+            z-index: 1;
+         }
+
+         .deal-img {
+            background: #f87171;
+            height: 130px;
+            margin-bottom: 12px;
+         }
+         .deal-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #555;
+         }
+
+         /* SEE DEAL button style */
+         .see-deal {
+            /* default: green background with dark text */
+            background: linear-gradient(180deg, #34d46a, #2fbf63);
+            color: #07120a; /* dark text */
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.12);
+         }
+         .see-deal:hover {
+            /* hover: yellow background, keep text dark/black */
+            background: linear-gradient(180deg, #ffd54a, #ffb300);
+            color: #0b0b0b; /* keep text black on hover */
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(255, 183, 0, 0.18);
+            border-color: rgba(0, 0, 0, 0.06);
+         }
+
+         /* Other Pages */
+         .link-list li {
+            border-bottom: 1px dashed var(--line);
+            padding: 6px 0;
+            line-height: 1.8;
+         }
+         .link-list li:last-child {
+            border: none;
+         }
+
+         footer {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            padding: 20px 0;
+            margin-top: 20px;
+         }
+
+         @media (max-width: 1024px) {
+            /* On tablet and smaller, center header elements for a balanced layout */
+            header {
+               justify-content: center;
+               align-items: center;
+            }
+            header > div:first-child {
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               text-align: center;
+            }
+            .nav {
+               justify-content: center;
+            }
+            .logo {
+               margin: 0 auto 6px;
+               text-align: center;
+            }
+            .site-label {
+               margin-left: 0;
+               margin-top: 6px;
+            }
+         }
+
+         @media (max-width: 800px) {
+            /* Nav should wrap and center; separators removed on small screens */
+            .nav {
+               display: flex;
+               flex-wrap: wrap;
+               justify-content: center;
+               gap: 6px 12px;
+               padding: 6px 0;
+            }
+            .nav li:not(.nav-email)::after {
+               display: none;
+            }
+            .nav li {
+               list-style: none;
+               padding: 6px 8px;
+               text-align: center;
+               flex: 0 1 auto;
+            }
+
+            /* Header stacks vertically: left block (logo + nav) then signup card */
+            header {
+               flex-direction: column;
+               align-items: center; /* center header on small screens */
+               gap: 12px;
+            }
+            /* Ensure the left header group centers its contents */
+            header > div:first-child {
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               text-align: center;
+               width: 100%;
+            }
+
+            /* Place signup card full-width beneath the logo/nav; match the 3-column container width */
+            .w-80.card.p-4,
+            .signup-card {
+               width: 100%;
+               max-width: 900px; /* match .container-900 */
+               margin: 0.75rem auto 0;
+               order: 2; /* ensure it sits after the logo/nav block */
+            }
+
+            /* Make the deals stack on mobile and center their content */
+            .deal-grid {
+               grid-template-columns: 1fr;
+            }
+            .deal-grid::before {
+               display: none;
+            }
+            .deal-grid > div:not(:last-child) {
+               border-right: none;
+               border-bottom: 1px dashed var(--line);
+            }
+            /* center text inside each stacked deal card */
+            .deal-grid > div {
+               text-align: center;
+            }
+            /* make deal meta align nicely in a centered row */
+            .deal-info {
+               display: flex;
+               justify-content: center;
+               gap: 12px;
+               flex-wrap: wrap;
+               font-size: 13px;
+            }
+
+            /* Aside (deal box) should be full-width and centered on mobile */
+            aside.w-72 {
+               width: 100%;
+               max-width: 900px;
+               margin: 1rem auto 0;
+            }
+            /* ensure card content inside aside is centered */
+            aside .card,
+            aside .card * {
+               text-align: center;
+            }
+
+            /* Make CTA buttons fill the available width on small screens */
+            aside button,
+            .card button.w-full {
+               width: 100%;
+               display: block;
+            }
+
+            /* Logo bar: stack and center on narrow screens */
+            .logo-bar {
+               flex-direction: column;
+               gap: 8px;
+               align-items: center;
+            }
+
+            /* fine tune heading/logo alignment */
+            .logo {
+               text-align: center;
+               font-size: 36px;
+               display: block;
+               margin: 0 auto 8px;
+            }
+
+            /* Force Tailwind's md: layout to stack on <=800px to avoid the 780px glitch */
+            .md\:flex {
+               display: block !important;
+            }
+            /* remove the horizontal spacing added by md:space-x-6 */
+            .md\:space-x-6 > * {
+               margin-left: 0 !important;
+               margin-right: 0 !important;
+            }
+            /* left column should take full width and heading centered */
+            .md\:flex-1 {
+               width: 100% !important;
+               max-width: none !important;
+               box-sizing: border-box;
+            }
+            .md\:flex-1 h2 {
+               text-align: center;
+               font-size: 1.6rem; /* slightly larger on smaller screens */
+               line-height: 1.1;
+            }
+
+            /* Ensure the aside (which contains the green CTA) sits below the main column */
+            .md\:flex + aside,
+            .md\:flex ~ aside,
+            aside.w-72 {
+               display: block;
+               order: 3;
+               width: 100%;
+            }
+            /* center buy button and make it full width under the deal */
+            .w-full.bg-green-400 {
+               display: block;
+               margin: 1rem auto 0;
+               max-width: 720px;
+            }
+
+            /* If nav items are too many for one row, allow them to take 45% width each (two per row)
+               but keep flexibility so single-row possible when space allows. */
+            .nav.two-per-row li {
+               flex: 1 1 45%;
+               max-width: 45%;
+            }
+         }
+      </style>
+   </head>
+   <body>
+      <div class="py-8">
+         <div class="container-900">
+            <!-- HEADER -->
+            <header class="flex items-start justify-between mb-6">
+               <div>
+                  <div class="flex items-center mb-2">
+                     <div class="logo text-gray-800">Dealers</div>
+                  </div>
+                  <nav>
+                     <ul class="nav">
+                        <li><a href="#" class="text-sm">Home</a></li>
+                        <li><a href="#" class="text-sm">About</a></li>
+                        <li><a href="#" class="text-sm">All Deals</a></li>
+                        <li>
+                           <a href="#" class="text-sm">Submit Your Deal</a>
+                        </li>
+                        <li class="nav-email">
+                           <a href="#" aria-label="Contact">
+                              <svg
+                                 class="icon-envelope"
+                                 viewBox="0 0 24 24"
+                                 xmlns="http://www.w3.org/2000/svg"
+                              >
+                                 <path
+                                    d="M2.25 5.25A2.25 2.25 0 014.5 3h15a2.25 2.25 0 012.25 2.25v13.5A2.25 2.25 0 0119.5 21H4.5A2.25 2.25 0 012.25 18.75V5.25zM4.5 5.25v.636l7.125 4.59a1.5 1.5 0 001.75 0L20.25 5.886V5.25"
+                                    fill="currentColor"
+                                 />
+                              </svg>
+                           </a>
+                        </li>
+                     </ul>
+                  </nav>
+               </div>
+
+               <div class="w-80 card p-4 signup-card">
+                  <div class="text-sm font-semibold text-gray-700">
+                     Sign up for free to get deals directly to your mailbox
+                  </div>
+                  <form class="mt-3 signup-form">
+                     <input
+                        type="email"
+                        placeholder="Enter Your E-mail Address"
+                        class="border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none"
+                     />
+                     <button
+                        type="button"
+                        class="bg-gray-300 text-gray-800 text-sm py-2"
+                     >
+                        Subscribe Me
+                     </button>
+                  </form>
+               </div>
+            </header>
+
+            <!-- MAIN DEAL -->
+            <main class="card p-6 mb-6">
+               <div class="md:flex md:space-x-6">
+                  <div class="md:flex-1">
+                     <h2 class="text-2xl font-semibold mb-4">
+                        This is one very amazing deal
+                     </h2>
+                     <div
+                        class="bg-red-500 h-56 border border-white shadow-inner mb-4"
+                     ></div>
+                     <p class="text-sm text-gray-600 leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing
+                        elit, sed do eiusmod tempor incididunt ut labore et
+                        dolore magna aliqua.
+                     </p>
+                  </div>
+
+                  <aside class="w-72 mt-6 md:mt-0">
+                     <div class="card p-4 mb-6 text-center">
+                        <div class="text-xs text-gray-500">
+                           This deal will end in:
+                        </div>
+                        <div class="mt-2 font-bold text-sm text-gray-700">
+                           6 days 1 hrs 52 min 51 sec
+                        </div>
+                        <div class="mt-6">
+                           <div class="text-6xl font-extrabold text-gray-800">
+                              43<span class="text-2xl">%</span>
+                           </div>
+                           <div class="mt-3 text-sm text-gray-500">
+                              Deal Value <strong>$47</strong> &nbsp; You Save
+                              <strong>$20</strong>
+                           </div>
+                        </div>
+                        <div class="mt-4 flex space-x-2 justify-center">
+                           <button class="px-3 py-1 text-xs border rounded">
+                              Tweet
+                           </button>
+                           <button class="px-3 py-1 text-xs border rounded">
+                              Like
+                           </button>
+                        </div>
+                     </div>
+                     <button
+                        class="w-full bg-green-400 text-white font-semibold rounded py-3"
+                     >
+                        Buy this deal - 27$
+                     </button>
+                  </aside>
+               </div>
+
+               <!-- LOGO BAR -->
+               <div
+                  class="logo-bar flex items-center justify-around text-sm mt-8"
+               >
+                  <div class="text-lg font-light">Dealers</div>
+                  <div class="uppercase tracking-wider">Themes Kingdom</div>
+                  <div class="text-lg font-light">DovesMedic</div>
+                  <div class="uppercase tracking-wider">Themes Kingdom</div>
+                  <div class="text-lg font-light">Sm</div>
+               </div>
+
+               <!-- GRID 3x2 -->
+               <div class="deal-grid mt-8 relative">
+                  <!-- === Row 1: Deals === -->
+                  <div>
+                     <h3 class="text-sm font-semibold mb-3 flex items-center">
+                        Lorem Ipsum Dolor Deal
+                        <span
+                           class="ml-2 bg-gray-100 text-gray-600 px-2 py-0.5 text-[11px] rounded"
+                           >Deal</span
+                        >
+                     </h3>
+                     <div class="deal-img"></div>
+                     <div class="deal-info mb-2">
+                        <span>Deal Value <strong>$47</strong></span>
+                        <span>Discount <strong>43%</strong></span>
+                        <span>You Save <strong>$20</strong></span>
+                     </div>
+                     <div
+                        class="flex justify-between items-center text-xs text-gray-400"
+                     >
+                        <span>71 days 23 hrs 38 min</span>
+                        <button class="px-3 py-1 text-[11px] see-deal">
+                           SEE DEAL
+                        </button>
+                     </div>
+                  </div>
+
+                  <div>
+                     <h3 class="text-sm font-semibold mb-3 flex items-center">
+                        Lorem Ipsum Dolor Deal
+                        <span
+                           class="ml-2 bg-gray-100 text-gray-600 px-2 py-0.5 text-[11px] rounded"
+                           >Deal</span
+                        >
+                     </h3>
+                     <div class="deal-img"></div>
+                     <div class="deal-info mb-2">
+                        <span>Deal Value <strong>$47</strong></span>
+                        <span>Discount <strong>43%</strong></span>
+                        <span>You Save <strong>$20</strong></span>
+                     </div>
+                     <div
+                        class="flex justify-between items-center text-xs text-gray-400"
+                     >
+                        <span>71 days 23 hrs 38 min</span>
+                        <button class="px-3 py-1 text-[11px] see-deal">
+                           SEE DEAL
+                        </button>
+                     </div>
+                  </div>
+
+                  <div>
+                     <h3 class="text-sm font-semibold mb-3 flex items-center">
+                        Lorem Ipsum Dolor Deal
+                        <span
+                           class="ml-2 bg-gray-100 text-gray-600 px-2 py-0.5 text-[11px] rounded"
+                           >Deal</span
+                        >
+                     </h3>
+                     <div class="deal-img"></div>
+                     <div class="deal-info mb-2">
+                        <span>Deal Value <strong>$47</strong></span>
+                        <span>Discount <strong>43%</strong></span>
+                        <span>You Save <strong>$20</strong></span>
+                     </div>
+                     <div
+                        class="flex justify-between items-center text-xs text-gray-400"
+                     >
+                        <span>71 days 23 hrs 38 min</span>
+                        <button class="px-3 py-1 text-[11px] see-deal">
+                           SEE DEAL
+                        </button>
+                     </div>
+                  </div>
+
+                  <!-- === Row 2: Info Columns === -->
+                  <div>
+                     <h4 class="font-semibold mb-3">About Our Deals</h4>
+                     <p class="text-sm text-gray-600 mb-3 leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing
+                        elit, sed do eiusmod tempor incididunt ut labore et
+                        dolore magna aliqua.
+                     </p>
+                     <p class="text-sm text-gray-600 leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing
+                        elit, sed do eiusmod tempor incididunt ut labore et
+                        dolore magna aliqua.
+                     </p>
+                  </div>
+
+                  <div>
+                     <h4 class="font-semibold mb-3">Twitter Buzz</h4>
+                     <div class="text-sm text-gray-600 mb-4">
+                        7 Photoshop tips for designing clean and modern websites
+                        <a href="#" class="text-green-500">su.pr/1ruOpp</a>
+                     </div>
+                     <div
+                        class="text-xs text-gray-400 bg-gray-100 inline-block px-2 py-1 rounded"
+                     >
+                        1 Day Ago
+                     </div>
+                     <hr class="my-4 border-dashed border-gray-300" />
+                     <div class="text-sm text-gray-600 mb-4">
+                        7 Photoshop tips for designing clean and modern websites
+                        <a href="#" class="text-green-500">su.pr/1ruOpp</a>
+                     </div>
+                     <div
+                        class="text-xs text-gray-400 bg-gray-100 inline-block px-2 py-1 rounded"
+                     >
+                        1 Day Ago
+                     </div>
+                  </div>
+
+                  <div>
+                     <h4 class="font-semibold mb-3">Other Pages</h4>
+                     <ul class="link-list text-sm text-gray-600">
+                        <li><a href="#" class="hover:underline">Home</a></li>
+                        <li>
+                           <a href="#" class="hover:underline"
+                              >About Our Deals</a
+                           >
+                        </li>
+                        <li>
+                           <a href="#" class="hover:underline">All Deals</a>
+                        </li>
+                        <li><a href="#" class="hover:underline">Contact</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </main>
+
+            <!-- FOOTER -->
+            <footer>
+               Copyright Information Goes Here 2012. All Rights Reserved. &nbsp;
+               Designed by Themes Kingdom
+            </footer>
+         </div>
+      </div>
+   </body>
+</html>
